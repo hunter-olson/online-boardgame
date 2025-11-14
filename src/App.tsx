@@ -470,19 +470,21 @@ return (
   <div
     style={{
       width: "100vw",
-      height: "100vh",
+      minHeight: "100vh",           // 👈 allow taller than viewport
       display: "flex",
-      justifyContent: "center",   // center horizontally
-      alignItems: "center",        // center vertically
-      background: "#1e1e1eff",       // optional: looks cleaner
-      overflow: "hidden",
+      justifyContent: "center",
+      alignItems: "flex-start",     // 👈 start at top
+      background: "#262626ff",
+      overflowX: "hidden",          // 👈 horizontal hidden is fine
+      padding: 10,
     }}
   >
     <div
       style={{
         width: "100%",
         maxWidth: 600,
-        padding: 20,
+        margin: "0 auto",
+        padding: 10,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -536,8 +538,8 @@ return (
         <div
           style={{
             position: "relative",
-            width: 420,              // bigger board
-            height: 420,
+            width: "min(90vw, 420px)",    // 👈 shrink on small screens
+            height: "min(90vw, 420px)",   // 👈 keep it a square
             margin: "20px auto",
             borderRadius: "50%",
             border: "1px dashed #999",
